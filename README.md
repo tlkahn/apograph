@@ -17,17 +17,18 @@ On five papers it was not written for, such a pass got 52 of 162 labels right, a
 Let each tool do the part it is already good at.
 
 1. Flatten the source to one `.tex` file (`latexpand`).
-2. Add labels to unlabelled items that need a number.
+2. Add labels to numbered items that have none.
 3. Compile with `pdflatex`, twice. LaTeX writes one `\newlabel{key}{{number}{page}{}{counter}{}}` line per label to the `.aux`.
-4. Convert the same flattened source with `pandoc`.
-5. Run a Lua filter that reads the `.aux` numbers into the pandoc document tree, and fails loudly on any reference with no number.
+4. Convert the same labelled source with `pandoc`.
+5. Run a Lua filter that reads the `.aux` numbers into the pandoc document tree, and stops on any reference that LaTeX resolved and it could not.
 
 The pipeline diagram, stage contracts and module boundaries are in [docs/architecture.md](docs/architecture.md).
 
 ## Dependencies
 
-- TeX Live 2025: `pdflatex`, `latexpand`, `pdftoppm`
-- pandoc 3.9 or newer
+- TeX Live 2025: `pdflatex`, `latexpand`
+- Poppler: `pdftoppm`, `pdftotext`
+- pandoc 3.12 or newer
 - Python 3.11 or newer, standard library only
 
 ## Documents
@@ -35,7 +36,7 @@ The pipeline diagram, stage contracts and module boundaries are in [docs/archite
 | Document | Contents |
 |---|---|
 | [docs/diagnosis.md](docs/diagnosis.md) | Why the regex pre-pass failed: measurements, root causes, test papers |
-| [docs/architecture.md](docs/architecture.md) | Pipeline design, stage contracts, plantUML diagrams, module layout |
+| [docs/architecture.md](docs/architecture.md) | Pipeline design, stage contracts, diagrams, module layout |
 | [docs/verification.md](docs/verification.md) | How to check the numbers in a finished note against the PDF |
 
 ## Non-goals
